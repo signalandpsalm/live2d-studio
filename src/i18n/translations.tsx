@@ -264,6 +264,7 @@ const ZH_CN: TranslationDict = {
   charNames: {
     gpt: { name: 'GPT White Dragon', studioTitle: 'GPT White Dragon' },
     claude: { name: 'Claude', studioTitle: 'Claude' },
+    grok: { name: 'Grok', studioTitle: 'Grok' },
     geminiV2: { name: 'Gemini V2', studioTitle: 'Gemini V2' },
     langcore: { name: '语核酱', studioTitle: '语核酱 Studio' },
   },
@@ -430,6 +431,7 @@ const ZH_TW: TranslationDict = {
   charNames: {
     gpt: { name: 'GPT White Dragon', studioTitle: 'GPT White Dragon' },
     claude: { name: 'Claude', studioTitle: 'Claude' },
+    grok: { name: 'Grok', studioTitle: 'Grok' },
     geminiV2: { name: 'Gemini V2', studioTitle: 'Gemini V2' },
     langcore: { name: '語核醬', studioTitle: '語核醬 Studio' },
   },
@@ -596,6 +598,7 @@ const EN: TranslationDict = {
   charNames: {
     gpt: { name: 'GPT White Dragon', studioTitle: 'GPT White Dragon' },
     claude: { name: 'Claude', studioTitle: 'Claude' },
+    grok: { name: 'Grok', studioTitle: 'Grok' },
     geminiV2: { name: 'Gemini V2', studioTitle: 'Gemini V2' },
     langcore: { name: 'LangCore', studioTitle: 'LangCore Studio' },
   },
@@ -762,6 +765,7 @@ const JA: TranslationDict = {
   charNames: {
     gpt: { name: 'GPT White Dragon', studioTitle: 'GPT White Dragon' },
     claude: { name: 'Claude', studioTitle: 'Claude' },
+    grok: { name: 'Grok', studioTitle: 'Grok' },
     geminiV2: { name: 'Gemini V2', studioTitle: 'Gemini V2' },
     langcore: { name: '語核ちゃん', studioTitle: 'LangCore Studio' },
   },
@@ -928,6 +932,7 @@ const KO: TranslationDict = {
   charNames: {
     gpt: { name: 'GPT White Dragon', studioTitle: 'GPT White Dragon' },
     claude: { name: 'Claude', studioTitle: 'Claude' },
+    grok: { name: 'Grok', studioTitle: 'Grok' },
     geminiV2: { name: 'Gemini V2', studioTitle: 'Gemini V2' },
     langcore: { name: '랑코어', studioTitle: 'LangCore Studio' },
   },

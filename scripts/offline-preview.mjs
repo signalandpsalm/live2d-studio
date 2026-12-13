@@ -5,7 +5,7 @@ let html=fs.readFileSync('dist/index.html','utf8');
 const read=file=>fs.readFileSync('dist/'+file,'utf8');
 let js=read(html.match(/src="([^"]+\.js)"/)[1]);
 const css=read(html.match(/href="([^"]+\.css)"/)[1]);
-for(const path of ['./model-gemini-v2/rig.json','./model-gpt/rig.json','./model-claude/rig.json','./model/rig.json']){
+for(const path of ['./model-gemini-v2/rig.json','./model-gpt/rig.json','./model-claude/rig.json','./model-grok/rig.json','./model/rig.json']){
  const rig=JSON.parse(read(path));
  for(const part of rig.parts){
   part.src='data:image/png;base64,'+fs.readFileSync('dist/'+part.src).toString('base64');

@@ -391,7 +391,8 @@ export class Live2DWebGLRenderer {
     const bodyPivotX = W * 0.5;
     const dragon = manifest.version === '4.0.0-gpt-dragon';
     const claude = manifest.version === '4.0.0-claude';
-    const fullBody = claude || dragon || manifest.version === '4.0.0-gemini-full';
+    const grok = manifest.version === '4.0.0-grok';
+    const fullBody = grok || claude || dragon || manifest.version === '4.0.0-gemini-full';
     const bodyPivotY = fullBody ? 940 : H * 0.88;
     const neckBase0X = W * 0.5;
     const neckBase0Y = manifest.neckPivot ? manifest.neckPivot[1] * H - 13 : 412; // anatomical collarbone / turtleneck top
@@ -732,7 +733,7 @@ export class Live2DWebGLRenderer {
         x += v * (p.ParamTailMid * 28 + v * p.ParamTailTip * 30);
         y += u * p.ParamTailBase * 25 + v * p.ParamTailTip * 14;
         [x, y] = evalBodyPoint(x, y, 0.8, true);
-      } else if ((dragon || claude) && id === 'body_inner' && by0 > 940) {
+      } else if ((dragon || claude || grok) && id === 'body_inner' && by0 > 940) {
         const t = Math.min(1, (by0 - 940) / 780);
         const weight = 1 - t * t * (3 - 2 * t);
         const [hx, hy] = evalBodyPoint(x, y);
@@ -830,7 +831,7 @@ export class Live2DWebGLRenderer {
 
         const breathSwing = (breath - 0.5) * 0.048 * (isLeft ? -1 : 1);
         const physicsSwing = p.ParamSkirtSway * 0.058 + bzRad * 0.25;
-        const manualSwing = armParam * (claude ? 0.085 : dragon ? 0.17 : 0.25) * (isLeft ? -1 : 1);
+        const manualSwing = armParam * (claude || grok ? 0.085 : dragon ? 0.17 : 0.25) * (isLeft ? -1 : 1);
 
         // V2 shoulders belong exclusively to the arms. Fit the inner edge
         // behind the halter and let the sleeve swing below the shoulder.
@@ -844,9 +845,9 @@ export class Live2DWebGLRenderer {
           const shoulder = Math.max(0, 1 - v / 0.105);
           x += (isLeft ? -1 : 1) * 42 * shoulder ** 2;
           y += (1 - 27 * inner) * shoulder;
-        } else if (!claude) x += (isLeft ? -1 : 1) * inner * (69 * taper * taper * (3 - 2 * taper) + 8 * Math.sin(joint * Math.PI)
+        } else if (!claude && !grok) x += (isLeft ? -1 : 1) * inner * (69 * taper * taper * (3 - 2 * taper) + 8 * Math.sin(joint * Math.PI)
           + (fullBody ? 17 * Math.exp(-(((v - 0.225) / 0.055) ** 2)) : 0));
-        y -= (claude ? 0 : dragon ? 5 : 22) * anchor * inner;
+        y -= (claude || grok ? 0 : dragon ? 5 : 22) * anchor * inner;
         if (dragon) {
           // Match Gemini's measured deltoid width, fading into Astra's armlet.
           const fade = Math.min(1, Math.max(0, (650 - y) / 110));
@@ -886,6 +887,13 @@ export class Live2DWebGLRenderer {
         [x, y] = rotate2D(x, y, rootX, rootY, p.ParamHairBack1 * 0.11 + gravSwing * Math.min(1, v * 1.4));
         const parallaxX = -0.34 + ax * sideSign * 0.08;
         [x, y] = applyHeadTransform(x, y, parallaxX, -0.22, 0.045);
+        if (grok) {
+          const fall = Math.min(1, v / 0.8);
+          const weight = fall * fall * (3 - 2 * fall);
+          const [tx, ty] = evalBodyPoint(bx0 + (sway1 * midW + sway2 * tipW) * 0.38, by0);
+          x += (tx - x) * weight;
+          y += (ty - y) * weight;
+        }
       } else if (id === 'butterfly_L' || id === 'butterfly_R') {
         const isLeft = id === 'butterfly_L';
         const bPivotX = part.meta.pivot[0] * W;
@@ -1258,7 +1266,7 @@ export class Live2DWebGLRenderer {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
     const timeSec = performance.now() / 1000;
-    this.feline = this.partMap.has('cat_tail') || this.partMap.has('dragon_tail') || manifest.version === '4.0.0-claude';
+    this.feline = this.partMap.has('cat_tail') || this.partMap.has('dragon_tail') || manifest.version === '4.0.0-grok' || manifest.version === '4.0.0-claude';
     this.camera = options;
     if (this.feline) {
       gl.uniform4f(this.uPose, params.ParamAngleX / 30, params.ParamAngleY / 30,

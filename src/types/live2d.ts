@@ -70,7 +70,7 @@ export interface PartRect {
 }
 
 export interface StudioCharacter {
-  id: 'geminiV2' | 'gpt' | 'claude' | 'langcore';
+  id: 'geminiV2' | 'gpt' | 'claude' | 'grok' | 'langcore';
   name: string;
   studioTitle: string;
   rigUrl: string;
@@ -80,6 +80,7 @@ export const STUDIO_CHARACTERS: StudioCharacter[] = [
   { id: 'geminiV2', name: 'Gemini V2', studioTitle: 'Gemini V2', rigUrl: './model-gemini-v2/rig.json' },
   { id: 'gpt', name: 'GPT White Dragon', studioTitle: 'GPT White Dragon', rigUrl: './model-gpt/rig.json' },
   { id: 'claude', name: 'Claude', studioTitle: 'Claude', rigUrl: './model-claude/rig.json' },
+  { id: 'grok', name: 'Grok', studioTitle: 'Grok', rigUrl: './model-grok/rig.json' },
   { id: 'langcore', name: '语核酱', studioTitle: '语核酱 Studio', rigUrl: './model/rig.json' },
 ];
 
