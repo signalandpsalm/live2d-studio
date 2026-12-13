@@ -37,6 +37,8 @@ export type ParamId =
   | 'ParamHairBack2'
   | 'ParamAhoge'
   | 'ParamCatEarBounce'
+  | 'ParamEarL' | 'ParamEarR'
+  | 'ParamTailBase' | 'ParamTailMid' | 'ParamTailTip'
   | 'ParamEyeJellyX'
   | 'ParamEyeJellyY'
   | 'ParamLashWiggle'
@@ -68,13 +70,16 @@ export interface PartRect {
 }
 
 export interface StudioCharacter {
-  id: 'langcore';
+  id: 'geminiV2' | 'gpt' | 'claude' | 'langcore';
   name: string;
   studioTitle: string;
   rigUrl: string;
 }
 
 export const STUDIO_CHARACTERS: StudioCharacter[] = [
+  { id: 'geminiV2', name: 'Gemini V2', studioTitle: 'Gemini V2', rigUrl: './model-gemini-v2/rig.json' },
+  { id: 'gpt', name: 'GPT White Dragon', studioTitle: 'GPT White Dragon', rigUrl: './model-gpt/rig.json' },
+  { id: 'claude', name: 'Claude', studioTitle: 'Claude', rigUrl: './model-claude/rig.json' },
   { id: 'langcore', name: '语核酱', studioTitle: '语核酱 Studio', rigUrl: './model/rig.json' },
 ];
 
@@ -233,7 +238,7 @@ export const PARAM_DEFINITIONS: ParamDefinition[] = [
 ];
 
 export function createDefaultParams(): ParamValues {
-  const out = {} as ParamValues;
+  const out = { ParamEarL: 0, ParamEarR: 0, ParamTailBase: 0, ParamTailMid: 0, ParamTailTip: 0 } as ParamValues;
   for (const def of PARAM_DEFINITIONS) {
     out[def.id] = def.defaultValue;
   }
@@ -242,11 +247,11 @@ export function createDefaultParams(): ParamValues {
 
 export const VOWEL_PRESETS: VowelPreset[] = [
   { id: 'REST', label: '闭', kana: '–', params: { ParamMouthOpenY: 0, ParamMouthForm: 0.25, ParamMouthFunnel: 0, ParamMouthPucker: 0, ParamMouthX: 0 } },
-  { id: 'A', label: 'A', kana: 'あ', params: { ParamMouthOpenY: 0.95, ParamMouthForm: 0.45, ParamMouthFunnel: 0.15, ParamMouthPucker: 0, ParamMouthX: 0 } },
+  { id: 'A', label: 'A', kana: 'あ', params: { ParamMouthOpenY: 0.92, ParamMouthForm: 0.16, ParamMouthFunnel: 0.12, ParamMouthPucker: 0, ParamMouthX: 0 } },
   { id: 'I', label: 'I', kana: 'い', params: { ParamMouthOpenY: 0.34, ParamMouthForm: 1.0, ParamMouthFunnel: 0, ParamMouthPucker: 0, ParamMouthX: 0 } },
-  { id: 'U', label: 'U', kana: 'う', params: { ParamMouthOpenY: 0.42, ParamMouthForm: -0.45, ParamMouthFunnel: 0.55, ParamMouthPucker: 0.92, ParamMouthX: 0 } },
+  { id: 'U', label: 'U', kana: 'う', params: { ParamMouthOpenY: 0.33, ParamMouthForm: -0.08, ParamMouthFunnel: 0.38, ParamMouthPucker: 0.82, ParamMouthX: 0 } },
   { id: 'E', label: 'E', kana: 'え', params: { ParamMouthOpenY: 0.62, ParamMouthForm: 0.65, ParamMouthFunnel: 0.05, ParamMouthPucker: 0, ParamMouthX: 0 } },
-  { id: 'O', label: 'O', kana: 'お', params: { ParamMouthOpenY: 0.82, ParamMouthForm: -0.35, ParamMouthFunnel: 0.95, ParamMouthPucker: 0.48, ParamMouthX: 0 } },
+  { id: 'O', label: 'O', kana: 'お', params: { ParamMouthOpenY: 0.78, ParamMouthForm: 0, ParamMouthFunnel: 0.95, ParamMouthPucker: 0.45, ParamMouthX: 0 } },
 ];
 
 export const EXPRESSION_PRESETS: ExpressionPreset[] = [

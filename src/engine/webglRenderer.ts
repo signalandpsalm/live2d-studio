@@ -1,3 +1,4 @@
+import { speechShape, speechVertex } from './speechShape';
 import type { Live2DPartMeta, ParamValues, RenderOptions, RigManifest } from '../types/live2d';
 import { evalBezierPath1D, evalCubicWarpDelta } from './bezierWarp';
 
@@ -59,6 +60,9 @@ uniform float u_alphaCutoff;
 uniform float u_ledGlow;
 uniform float u_cheekBlush;
 uniform float u_sparkleBoost;
+uniform int u_material;
+uniform vec4 u_pose;
+uniform float u_time;
 uniform int u_mode; // 0 = normal, 1 = wireframe, 2 = stencil-mask, 3 = cast-shadow
 
 out vec4 outColor;
@@ -98,6 +102,22 @@ void main() {
   // Glossy Eye Jelly & LangCore Starry specular boost
   if (u_sparkleBoost > 0.001) {
     c.rgb = min(vec3(1.0), c.rgb * (1.0 + u_sparkleBoost * 0.32));
+  }
+
+  if (u_material == 1) {
+    vec2 light = vec2(-2.4 + u_pose.x, -2.0 - u_pose.y * 0.6);
+    float edge = 1.0 - texture(u_tex, v_uv + light / vec2(textureSize(u_tex, 0))).a;
+    c.rgb = mix(c.rgb, vec3(0.79, 0.89, 1.0), edge * 0.17);
+  } else if (u_material == 2) {
+    vec2 q = v_uv - 0.5 + u_pose.zw * vec2(0.085, -0.07);
+    float arc = q.y - 0.19 + q.x*q.x * 1.6 + 0.027*sin(12.0*q.x + u_time*1.9);
+    float caustic = exp(-320.0*arc*arc - 16.0*q.x*q.x);
+    vec2 spot = q + vec2(0.13, 0.14);
+    float glint = exp(-460.0*dot(spot, spot));
+    c.rgb = mix(c.rgb, vec3(0.81, 0.96, 1.0), 0.14*caustic + 0.32*glint);
+  } else if (u_material == 3) {
+    float shade = max(0.0, dot(v_uv - 0.5, u_pose.xy * vec2(-1.0, 0.7)));
+    c.rgb *= 1.0 - shade * vec3(0.069, 0.085, 0.045);
   }
 
   // Dynamic rosy cheek blush on earless face_base
@@ -185,6 +205,26 @@ export class Live2DWebGLRenderer {
   private uLedGlow: WebGLUniformLocation | null = null;
   private uCheekBlush: WebGLUniformLocation | null = null;
   private uSparkleBoost: WebGLUniformLocation | null = null;
+  private uMaterial: WebGLUniformLocation | null;
+  private uPose: WebGLUniformLocation | null;
+  private uTime: WebGLUniformLocation | null;
+  private feline = false;
+  private pendantMotion?: Map<string, {angle: number; velocity: number; time: number}>;
+  private head = { x: 0, y: 0, roll: 0 };
+  private camera = { zoom: 1, panX: 0, panY: 0 };
+
+  public hitsHead(clientX: number, clientY: number): boolean {
+    if (!this.feline || !this.manifest) return false;
+    const rect = this.canvas.getBoundingClientRect();
+    const { canvasWidth: w, canvasHeight: h } = this.manifest;
+    const { zoom, panX, panY } = this.camera;
+    const scale = Math.min(rect.width / w, rect.height / h) * zoom;
+    const dx = (clientX - rect.left - rect.width * (1 + panX) / 2) / scale + w / 2 - this.head.x;
+    const dy = (clientY - rect.top - rect.height * (1 - panY) / 2) / scale + h / 2 - this.head.y;
+    const [x, y] = rotate2D(dx, dy, 0, 0, -this.head.roll);
+    return (x / 139) ** 2 + (y / 137) ** 2 <= 1;
+  }
+
   private uMode: WebGLUniformLocation | null = null;
 
   constructor(canvas: HTMLCanvasElement) {
@@ -211,6 +251,9 @@ export class Live2DWebGLRenderer {
     this.uLedGlow = gl.getUniformLocation(this.program, 'u_ledGlow');
     this.uCheekBlush = gl.getUniformLocation(this.program, 'u_cheekBlush');
     this.uSparkleBoost = gl.getUniformLocation(this.program, 'u_sparkleBoost');
+    this.uMaterial = gl.getUniformLocation(this.program, 'u_material');
+    this.uPose = gl.getUniformLocation(this.program, 'u_pose');
+    this.uTime = gl.getUniformLocation(this.program, 'u_time');
     this.uMode = gl.getUniformLocation(this.program, 'u_mode');
   }
 
@@ -346,9 +389,12 @@ export class Live2DWebGLRenderer {
     const breath = p.ParamBreath;
 
     const bodyPivotX = W * 0.5;
-    const bodyPivotY = H * 0.88;
+    const dragon = manifest.version === '4.0.0-gpt-dragon';
+    const claude = manifest.version === '4.0.0-claude';
+    const fullBody = claude || dragon || manifest.version === '4.0.0-gemini-full';
+    const bodyPivotY = fullBody ? 940 : H * 0.88;
     const neckBase0X = W * 0.5;
-    const neckBase0Y = 412; // anatomical collarbone / turtleneck top
+    const neckBase0Y = manifest.neckPivot ? manifest.neckPivot[1] * H - 13 : 412; // anatomical collarbone / turtleneck top
     const headBase0X = manifest.headPivot[0] * W;
     const headBase0Y = manifest.headPivot[1] * H; // 368: chin / skull-base joint
 
@@ -420,14 +466,12 @@ export class Live2DWebGLRenderer {
     const mouthX = Math.max(-1, Math.min(1, p.ParamMouthX));
     const cheekPuff = Math.max(0, Math.min(1, p.ParamCheekPuff));
 
-    const closedFactorL = Math.max(
-      openL < 0.32 ? (0.32 - openL) / 0.32 : 0,
-      smileL > 0.76 && openL < 0.45 ? (smileL - 0.76) / 0.24 : 0
-    );
-    const closedFactorR = Math.max(
-      openR < 0.32 ? (0.32 - openR) / 0.32 : 0,
-      smileR > 0.76 && openR < 0.45 ? (smileR - 0.76) / 0.24 : 0
-    );
+    const lidClosure = (open: number, smile: number) => {
+      const t = Math.max(0, 1 - open / (0.31 + 0.14 * smile));
+      return t * t * (3 - 2 * t);
+    };
+    const closedFactorL = lidClosure(openL, smileL);
+    const closedFactorR = lidClosure(openR, smileR);
 
     if (id === 'eye_L_closed') opacity *= Math.min(1, closedFactorL);
     if (id === 'eye_R_closed') opacity *= Math.min(1, closedFactorR);
@@ -456,18 +500,28 @@ export class Live2DWebGLRenderer {
     if (id === 'eye_L_crease') opacity *= Math.max(0.28, 1 - closedFactorL * 0.7);
     if (id === 'eye_R_crease') opacity *= Math.max(0.28, 1 - closedFactorR * 0.7);
 
-    // Commercial 3-Mode Mouth Crossfade:
+    const lips = fullBody && id.startsWith('mouth_')
+      ? speechShape(mouthOpen,mouthForm,mouthFunnel,mouthPucker) : null;
+    if (lips) {
+      if (id === 'mouth_closed') opacity *= 1-lips.alpha;
+      else if (id === 'mouth_pout') opacity = 0;
+      else opacity *= lips.alpha;
+      if (id === 'mouth_teeth') opacity *= (1-lips.round)*Math.min(.86,mouthOpen*2.7);
+      if (id === 'mouth_tongue') opacity *= Math.min(.88,mouthOpen*1.6);
+    } else {
+    // Original models use a separate pout sprite.
     // 1. mouth_closed (when mouthOpen near 0)
     // 2. mouth_pout (NB3 hand-drawn cute rounded O/U mouth when pucker or funnel dominates!)
     // 3. mouth_cavity + tongue + teeth + lip_open (5-layer Stencil A/I/E open smile!)
-    const poutBlend = Math.max(
+    const poutMix = Math.max(
       0,
       Math.min(1, Math.max((mouthPucker - 0.30) * 2.2, (mouthFunnel - 0.42) * 2.1))
     );
+    const poutBlend = Math.max(0, Math.min(1, (poutMix - 0.32) / 0.36));
     // Clean deadzone at mouthOpen <= 0.06 so closed mouth NEVER leaks a phantom open-mouth smudge
     const openAlpha = Math.max(0, Math.min(1, (mouthOpen - 0.06) * 6.5));
 
-    if (id === 'mouth_closed') opacity *= Math.max(0, Math.min(1, 1 - (mouthOpen - 0.04) * 7.0));
+    if (id === 'mouth_closed') opacity *= 1 - openAlpha;
     if (id === 'mouth_pout') opacity *= openAlpha * poutBlend;
     if (
       id === 'mouth_cavity' ||
@@ -475,14 +529,19 @@ export class Live2DWebGLRenderer {
       id === 'mouth_teeth' ||
       id === 'mouth_lip_open'
     ) {
-      opacity *= openAlpha * (1 - poutBlend * 0.96);
+      opacity *= openAlpha * (1 - poutBlend);
     }
     if (id === 'mouth_teeth') {
       opacity *= Math.max(0.18, 1 - mouthPucker * 0.65 - mouthFunnel * 0.35);
     }
 
+    }
     if (id === 'cat_ear_L' || id === 'cat_ear_R') {
-      ledGlow = Math.max(0, (p.ParamCatEarGlow - 0.45) * 0.95);
+      if (part.meta.name.includes('Cyber')) {
+        ledGlow = Math.max(0, (p.ParamCatEarGlow - 0.45) * 0.95);
+      } else {
+        sparkleBoost = Math.max(0, (p.ParamCatEarGlow - 0.85) * 0.12);
+      }
     }
     if (id === 'butterfly_L' || id === 'butterfly_R') {
       sparkleBoost = 0.25 + (smileL + smileR) * 0.2 + Math.abs(p.ParamCatEarBounce) * 0.35;
@@ -519,6 +578,11 @@ export class Live2DWebGLRenderer {
       const [rotX, rotY] = rotate2D(rx, ry, 0, 0, totalHeadRoll);
       return [liveHeadPivotX + rotX, liveHeadPivotY + rotY];
     };
+
+    if (this.feline && id === 'hair_bangs') {
+      const [x, y] = applyHeadTransform(W / 2, b.y + b.h * 0.51, 0.76, 0.76);
+      this.head = { x, y, roll: totalHeadRoll };
+    }
 
     // Helper: 3-tier anatomical neck deformation (manifest-driven collar Y so every character aligns seamlessly!)
     const neckCollarY = neckBase0Y + 8;
@@ -616,6 +680,31 @@ export class Live2DWebGLRenderer {
       0.24 + mouthOpen * 0.92 + mouthFunnel * 0.24 - mouthPucker * 0.16;
     const mouthShiftX = mouthX * 7.5;
 
+    const pendant = id.startsWith('waist_drop_');
+    const pinX = part.meta.pivot[0] * W;
+    const pinY = part.meta.pivot[1] * H;
+    const chainLift = (x: number) => Math.sin(Math.PI * Math.max(0, Math.min(1, (x - 326) / 212)))
+      * (p.ParamSkirtSway * 4 + breath * 1.8);
+    let angle = 0;
+    let hookX = 0, hookY = 0;
+    if (pendant) {
+      [hookX, hookY] = evalBodyPoint(pinX, pinY + (pinY > 850 ? chainLift(pinX) : 0));
+      const states = this.pendantMotion ??= new Map();
+      const state = states.get(id) ?? {angle: 0, velocity: 0, time: timeSec};
+      const dt = Math.max(0, Math.min(0.06, timeSec - state.time));
+      const frequency = 10 * Math.sqrt(90 / b.h);
+      const target = 0.18 * p.ParamRibbonSway + 0.04 * p.ParamSkirtSway
+        + 0.014 * Math.sin(timeSec * (1.6 + b.h / 300) + pinX * 0.027);
+      // Substep each damped pendulum so frame drops don't destabilize the tips.
+      const steps = Math.max(1, Math.ceil(dt * 120));
+      for (let step = 0; step < steps; step++) {
+        state.velocity += (frequency ** 2 * (target - state.angle) - 0.8 * frequency * state.velocity) * dt / steps;
+        state.angle += state.velocity * dt / steps;
+      }
+      state.time = timeSec;
+      states.set(id, state);
+      angle = state.angle;
+    }
     for (let i = 0; i < base.length; i += 2) {
       const bx0 = base[i];
       const by0 = base[i + 1];
@@ -625,7 +714,40 @@ export class Live2DWebGLRenderer {
       let x = bx0;
       let y = by0;
 
-      if (id === 'body_inner') {
+      if (pendant) {
+        [x, y] = rotate2D(x - pinX, y - pinY, 0, 0, angle);
+        x += hookX;
+        y += hookY;
+      } else if (id.startsWith('waist_knot_') || id === 'waist_chain') {
+        [x, y] = evalBodyPoint(x, y + (id === 'waist_chain' ? chainLift(x) : 0));
+      } else if (id.startsWith('horn_')) {
+        [x, y] = applyHeadTransform(x, y, 0.25, 0.2, 0.05);
+      } else if (id.startsWith('wing_')) {
+        const sign = id === 'wing_L' ? 1 : -1;
+        const spread = sign > 0 ? u : 1 - u;
+        y -= spread * (breath * 32 + p.ParamCatEarBounce * 25 + p.ParamHairBack1 * 14);
+        x += sign * spread * (breath - 0.5) * 12;
+        [x, y] = evalBodyPoint(x, y, 0.7, true);
+      } else if (id === 'dragon_tail') {
+        x += v * (p.ParamTailMid * 28 + v * p.ParamTailTip * 30);
+        y += u * p.ParamTailBase * 25 + v * p.ParamTailTip * 14;
+        [x, y] = evalBodyPoint(x, y, 0.8, true);
+      } else if ((dragon || claude) && id === 'body_inner' && by0 > 940) {
+        const t = Math.min(1, (by0 - 940) / 780);
+        const weight = 1 - t * t * (3 - 2 * t);
+        const [hx, hy] = evalBodyPoint(x, y);
+        x += (hx - x) * weight + Math.sin(t * Math.PI) * p.ParamSkirtSway * 12;
+        y += (hy - y) * weight;
+      } else if (fullBody && /^(hip_shorts|(?:thigh|calf|shoe)_[LR])$/.test(id)) {
+        // A shared displacement field keeps adjacent texture edges together.
+        const t = Math.max(0, Math.min(1, (by0 - 940) / 810));
+        const pin = t * t * (3 - 2 * t);
+        const [hipX, hipY] = evalBodyPoint(x, y);
+        const side = Math.max(-1, Math.min(1, (bx0 - bodyPivotX) / 62));
+        const bend = Math.sin(Math.PI * t) ** 2;
+        x += (hipX - x) * (1 - pin) + bend * (bx * 8 + side * by * 4);
+        y += (hipY - y) * (1 - pin) + bend * breath * 1.3;
+      } else if (id === 'body_inner') {
         if (by0 < neckCollarY) {
           // 3-tier anatomical neck deformation seamlessly bridging torso -> skull joint!
           [x, y] = applyNeckDeform(x, y);
@@ -640,6 +762,13 @@ export class Live2DWebGLRenderer {
         x += lapelSpread + hemFloat;
         [x, y] = evalBodyPoint(x, y, 1.1, true);
       } else if (id === 'skirt_pleated') {
+        if (fullBody) {
+          // Fit the waistband to the hips without widening the hem.
+          const t = Math.max(0, 1 - v / 0.42);
+          const waist = t * t * (3 - 2 * t);
+          x += (u - 0.5) * b.w * 0.115 * waist;
+          y -= 5 * waist;
+        }
         const [wdx, wdy] = evalCubicWarpDelta(u, v, this.warpDx, this.warpDy);
         x += wdx;
         y += wdy;
@@ -679,6 +808,20 @@ export class Live2DWebGLRenderer {
         y -= Math.abs(p.ParamRibbonSway) * 6.5 * tipPow;
         [x, y] = rotate2D(x, y, rootX, rootY, p.ParamRibbonSway * 0.16);
         [x, y] = evalBodyPoint(x, y, 0.96, true);
+      } else if (id === 'cat_tail') {
+        const rootX = part.meta.pivot[0] * W;
+        const rootY = part.meta.pivot[1] * H;
+        // Bend distal joints first in rest coordinates, then carry them with the hip.
+        const blend = (t: number) => {
+          const a = Math.max(0, Math.min(1, t));
+          return a * a * (3 - 2 * a);
+        };
+        [x, y] = rotate2D(x, y, b.x + b.w * 0.66, b.y + b.h * 0.81,
+          -0.35 * p.ParamTailTip * blend((u - 0.53) / 0.26));
+        [x, y] = rotate2D(x, y, b.x + b.w * 0.35, b.y + b.h * 0.59,
+          -0.21 * p.ParamTailMid * blend((u - 0.23) / 0.24));
+        [x, y] = rotate2D(x, y, rootX, rootY, -0.19 * p.ParamTailBase);
+        [x, y] = evalBodyPoint(x, y, 1.05, true);
       } else if (id === 'arm_R' || id === 'arm_L') {
         const isLeft = id === 'arm_L';
         const shoulderX = part.meta.pivot[0] * W;
@@ -687,12 +830,34 @@ export class Live2DWebGLRenderer {
 
         const breathSwing = (breath - 0.5) * 0.048 * (isLeft ? -1 : 1);
         const physicsSwing = p.ParamSkirtSway * 0.058 + bzRad * 0.25;
-        const manualSwing = armParam * 0.25 * (isLeft ? -1 : 1);
+        const manualSwing = armParam * (claude ? 0.085 : dragon ? 0.17 : 0.25) * (isLeft ? -1 : 1);
 
+        // V2 shoulders belong exclusively to the arms. Fit the inner edge
+        // behind the halter and let the sleeve swing below the shoulder.
+        const joint = fullBody ? Math.max(0, 1 - v / (dragon ? 0.16 : 0.29)) : 0;
+        const inner = Math.max(0, Math.min(1, ((isLeft ? 1-u : u) - 0.68) / 0.3));
+        const anchor = joint * joint * (3 - 2 * joint);
+        // Continue the inside contour through the sleeve opening.
+        const taper = fullBody ? Math.min(1, Math.max(0, (0.39 - v) / 0.31)) : 0;
+        if (dragon) {
+          // Carry the upper edge beneath the collar, tapering before the armlet.
+          const shoulder = Math.max(0, 1 - v / 0.105);
+          x += (isLeft ? -1 : 1) * 42 * shoulder ** 2;
+          y += (1 - 27 * inner) * shoulder;
+        } else if (!claude) x += (isLeft ? -1 : 1) * inner * (69 * taper * taper * (3 - 2 * taper) + 8 * Math.sin(joint * Math.PI)
+          + (fullBody ? 17 * Math.exp(-(((v - 0.225) / 0.055) ** 2)) : 0));
+        y -= (claude ? 0 : dragon ? 5 : 22) * anchor * inner;
+        if (dragon) {
+          // Match Gemini's measured deltoid width, fading into Astra's armlet.
+          const fade = Math.min(1, Math.max(0, (650 - y) / 110));
+          const cap = Math.exp(-(((y - 463) / 31) ** 2));
+          const seam = Math.max(0, Math.min(1, ((isLeft ? 1 - u : u) - 0.76) / 0.16));
+          x += (isLeft ? 1 : -1) * ((16 * fade * fade * (3 - 2 * fade) + 12 * cap) * (1 - seam) - 13 * seam * anchor);
+        }
         const cuffWeight = Math.pow(v, 1.65);
         x += p.ParamRibbonSway * 9.5 * cuffWeight;
 
-        [x, y] = rotate2D(x, y, shoulderX, shoulderY, breathSwing + physicsSwing + manualSwing);
+        [x, y] = rotate2D(x, y, shoulderX, shoulderY, (breathSwing + physicsSwing + manualSwing) * (1 - anchor));
         // Pin shoulder cleanly to exact unified body FK!
         const [liveShX, liveShY] = evalBodyPoint(shoulderX, shoulderY, 1.0, true);
         const shRoll = bzRad * 0.52 * Math.min(1, 0.32 + 0.68 * calcUpperW(shoulderY));
@@ -737,18 +902,30 @@ export class Live2DWebGLRenderer {
         x += wdx;
         y += wdy;
         [x, y] = applyHeadTransform(x, y, -0.45, -0.32, 0.04);
+        if (claude) {
+          const fall = Math.min(1, v / 0.7);
+          const weight = fall * fall * (3 - 2 * fall);
+          const [tx, ty] = evalBodyPoint(bx0 + wdx, by0 + wdy);
+          x += (tx - x) * weight;
+          y += (ty - y) * weight;
+        }
       } else if (id === 'cat_ear_L' || id === 'cat_ear_R') {
         const isLeft = id === 'cat_ear_L';
         const earPivotX = part.meta.pivot[0] * W;
         const earPivotY = part.meta.pivot[1] * H;
-        const perk = ((smileL + smileR) * 0.5 * 0.12 + p.ParamCatEarBounce * 0.17) * (isLeft ? 1 : -1);
+        const ear = isLeft ? p.ParamEarL : p.ParamEarR;
+        const perk = this.feline
+          ? (isLeft ? -1 : 1) * (ear * (ear < 0 ? 0.49 : 0.27) + p.ParamCatEarBounce * 0.045)
+          : ((smileL + smileR) * 0.5 * 0.12 + p.ParamCatEarBounce * 0.17) * (isLeft ? 1 : -1);
         const squash = 1 + p.ParamCatEarBounce * 0.055;
         y = earPivotY + (y - earPivotY) * squash;
         [x, y] = rotate2D(x, y, earPivotX, earPivotY, perk);
 
         const sideFactor = isLeft ? 1 : -1;
         x = earPivotX + (x - earPivotX) * (1 + ax * sideFactor * 0.09);
-        [x, y] = applyHeadTransform(x, y, -0.14, 0.1, 0.05);
+        [x, y] = this.feline
+          ? applyHeadTransform(x, y, 0.76, 0.76, 0.05)
+          : applyHeadTransform(x, y, -0.14, 0.1, 0.05);
       } else if (id === 'ear_L' || id === 'ear_R') {
         const isLeft = id === 'ear_L';
         const sideSign = isLeft ? 1 : -1;
@@ -771,7 +948,9 @@ export class Live2DWebGLRenderer {
         const eyeCx = b.x + b.w * 0.5;
         const eyeCy = b.y + b.h * 0.58;
 
-        const lidScaleY = 0.05 + Math.max(0.04, open) * 0.95;
+        // The dragon's relaxed eyelids sit lower, opening fully in surprise.
+        const relaxed = dragon ? Math.min(1, Math.max(0, (1.22 - open) / 0.22)) : 0;
+        const lidScaleY = 0.05 + Math.max(0.04, open) * (0.95 - relaxed * 0.22);
         y = eyeCy + (y - eyeCy) * lidScaleY;
         if (smile > 0.01 && v > 0.50) {
           const arch = evalBezierPath1D(u, 0, 1.0, 1.0, 0);
@@ -852,6 +1031,7 @@ export class Live2DWebGLRenderer {
         const closeAmt = Math.max(0, 1 - open);
         const wideAmt = Math.max(0, open - 1);
         const dropCurve = evalBezierPath1D(u, 0.55, 1.12, 1.12, 0.55);
+        if (dragon) y += 4.6 * Math.min(open, Math.max(0, (1.22 - open) / 0.22)) * dropCurve;
         y += closeAmt * 18.0 * dropCurve - wideAmt * 4.5 * dropCurve;
 
         if (smile > 0.01) {
@@ -872,6 +1052,10 @@ export class Live2DWebGLRenderer {
         const eyeCx = b.x + b.w * 0.5;
         // Locked 1:1 to sclera lower arch (-4.2px) so zero iris chop or gap!
         const arch = evalBezierPath1D(u, 0.1, 1.0, 1.0, 0.1);
+        if (dragon) {
+          const openness = isLeft ? openL : openR;
+          y -= 4.2 * Math.min(1, Math.max(0, (1.22 - openness) / 0.22));
+        }
         y -= smile * 4.2 * arch;
 
         const sideSign = isLeft ? 1 : -1;
@@ -916,6 +1100,9 @@ export class Live2DWebGLRenderer {
         y -= browY * 10.5;
 
         [x, y] = applyHeadTransform(x, y, 0.76, 0.74, 0.05);
+      } else if (lips) {
+        [x,y] = speechVertex(id,u,v,lips,mouthX);
+        [x,y] = applyHeadTransform(x,y,.58,.56,.05);
       } else if (id === 'mouth_closed') {
         const cx = b.x + b.w * 0.5;
         const cornerCurve = evalBezierPath1D(u, 1.0, -0.15, -0.15, 1.0);
@@ -966,6 +1153,8 @@ export class Live2DWebGLRenderer {
         const asym = isLeft ? 1.05 : 0.95;
         const swayX = (p.ParamHairSide1 * 15 * midW + p.ParamHairSide2 * 30 * tipW) * asym;
         const liftY = -Math.abs(p.ParamHairSide2) * 6.0 * tipW;
+        // Tuck the lock under the fringe, leaving its lower curl free.
+        if (dragon) x += (isLeft ? -1 : 1) * 58 * Math.max(0, 1 - v * 3) ** 2;
         x += swayX;
         y += liftY;
         [x, y] = rotate2D(x, y, rootX, rootY, p.ParamHairSide1 * 0.07);
@@ -1025,6 +1214,11 @@ export class Live2DWebGLRenderer {
     gl.uniform1f(this.uLedGlow, ledGlow);
     gl.uniform1f(this.uCheekBlush, cheekBlush);
     gl.uniform1f(this.uSparkleBoost, sparkleBoost);
+    const id = part.meta.id;
+    const material = !this.feline || mode !== 0 ? 0
+      : id.includes('hair') || id === 'ahoge' ? 1
+      : id.endsWith('_iris') ? 2 : id === 'face_base' ? 3 : 0;
+    gl.uniform1i(this.uMaterial, material);
     gl.uniform1i(this.uMode, mode);
 
     if (mode === 1) {
@@ -1064,6 +1258,13 @@ export class Live2DWebGLRenderer {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
     const timeSec = performance.now() / 1000;
+    this.feline = this.partMap.has('cat_tail') || this.partMap.has('dragon_tail') || manifest.version === '4.0.0-claude';
+    this.camera = options;
+    if (this.feline) {
+      gl.uniform4f(this.uPose, params.ParamAngleX / 30, params.ParamAngleY / 30,
+        params.ParamEyeBallX, params.ParamEyeBallY);
+      gl.uniform1f(this.uTime, timeSec);
+    }
     const states = new Map<
       string,
       { opacity: number; ledGlow: number; cheekBlush: number; sparkleBoost: number }

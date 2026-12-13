@@ -1,0 +1,5 @@
+﻿Claude — full-body sprite adaptation
+Original design by ZipZipPipe (胖次狐).
+Reference sheets by lmy414, entry 11, https://github.com/lmy414/ai-chan-sheets
+Artwork adaptations under CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+Changes include ChatGPT Image character layers, shared facial components and custom animation rigging.

@@ -1,0 +1,1047 @@
+{
+  "modelName": "Gemini V2 · Full Body",
+  "version": "4.0.0-gemini-full",
+  "canvasWidth": 864,
+  "canvasHeight": 1984,
+  "headPivot": [
+    0.5,
+    0.20766129032258066
+  ],
+  "neckPivot": [
+    0.5,
+    0.23639112903225806
+  ],
+  "eyeLCenter": [
+    0.5503743816018184,
+    0.16741058431349715
+  ],
+  "eyeRCenter": [
+    0.44688067932568776,
+    0.16787600294743737
+  ],
+  "mouthCenter": [
+    0.5,
+    0.19455645161290322
+  ],
+  "parts": [
+    {
+      "id": "cat_tail",
+      "name": "Fluffy Cat Tail",
+      "nameZh": "蓬松猫尾",
+      "group": "accessory",
+      "zIndex": 0,
+      "pivot": [
+        0.5497685185185185,
+        0.46118951612903225
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./model-gemini-v2/parts/cat_tail.png",
+      "bounds": {
+        "x": 430,
+        "y": 871,
+        "w": 347,
+        "h": 250
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "back_hair",
+      "name": "Back Hair (3-Step)",
+      "nameZh": "后发（三段摆锤）",
+      "group": "hair",
+      "zIndex": 1,
+      "pivot": [
+        0.5,
+        0.11340725806451613
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./model-gemini-v2/parts/back_hair.png",
+      "bounds": {
+        "x": 294,
+        "y": 174,
+        "w": 276,
+        "h": 422
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ribbon_R",
+      "name": "Right Star Tassel",
+      "nameZh": "右垂坠星芒流苏",
+      "group": "accessory",
+      "zIndex": 2,
+      "pivot": [
+        0.2488425925925926,
+        0.44606854838709675
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./model-gemini-v2/parts/ribbon_R.png",
+      "bounds": {
+        "x": 153,
+        "y": 836,
+        "w": 101,
+        "h": 285
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hip_pouch_ribbon_L",
+      "name": "Left Star Tassel",
+      "nameZh": "左垂坠星芒流苏",
+      "group": "accessory",
+      "zIndex": 3,
+      "pivot": [
+        0.7511574074074074,
+        0.44606854838709675
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./model-gemini-v2/parts/hip_pouch_ribbon_L.png",
+      "bounds": {
+        "x": 610,
+        "y": 836,
+        "w": 101,
+        "h": 285
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm & Bell Sleeve",
+      "nameZh": "右臂与星空宽袖",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        0.37962962962962965,
+        0.24596774193548387
+      ],
+      "meshCols": 24,
+      "meshRows": 36,
+      "src": "./model-gemini-v2/parts/arm_R.png",
+      "bounds": {
+        "x": 25,
+        "y": 453,
+        "w": 335,
+        "h": 512
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm & Bell Sleeve",
+      "nameZh": "左臂与星空宽袖",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        0.6203703703703703,
+        0.24596774193548387
+      ],
+      "meshCols": 24,
+      "meshRows": 36,
+      "src": "./model-gemini-v2/parts/arm_L.png",
+      "bounds": {
+        "x": 504,
+        "y": 453,
+        "w": 335,
+        "h": 512
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hip_shorts",
+      "name": "Star shorts",
+      "nameZh": "Star shorts",
+      "group": "body",
+      "zIndex": 5.489999999999999,
+      "pivot": [
+        0.5,
+        0.4223790322580645
+      ],
+      "meshCols": 10,
+      "meshRows": 16,
+      "src": "./model-gemini-v2/parts/hip_shorts.png",
+      "bounds": {
+        "x": 252,
+        "y": 838,
+        "w": 360,
+        "h": 221
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "thigh_R",
+      "name": "Thigh R",
+      "nameZh": "Thigh R",
+      "group": "body",
+      "zIndex": 5.5,
+      "pivot": [
+        0.3958333333333333,
+        0.532258064516129
+      ],
+      "meshCols": 10,
+      "meshRows": 16,
+      "src": "./model-gemini-v2/parts/thigh_R.png",
+      "bounds": {
+        "x": 252,
+        "y": 1056,
+        "w": 180,
+        "h": 230
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "calf_R",
+      "name": "Calf R",
+      "nameZh": "Calf R",
+      "group": "body",
+      "zIndex": 5.51,
+      "pivot": [
+        0.3958333333333333,
+        0.6466733870967742
+      ],
+      "meshCols": 10,
+      "meshRows": 16,
+      "src": "./model-gemini-v2/parts/calf_R.png",
+      "bounds": {
+        "x": 252,
+        "y": 1283,
+        "w": 180,
+        "h": 481
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "shoe_R",
+      "name": "Platform R",
+      "nameZh": "Platform R",
+      "group": "body",
+      "zIndex": 5.52,
+      "pivot": [
+        0.3958333333333333,
+        0.8876008064516129
+      ],
+      "meshCols": 10,
+      "meshRows": 16,
+      "src": "./model-gemini-v2/parts/shoe_R.png",
+      "bounds": {
+        "x": 252,
+        "y": 1761,
+        "w": 180,
+        "h": 175
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "thigh_L",
+      "name": "Thigh L",
+      "nameZh": "Thigh L",
+      "group": "body",
+      "zIndex": 5.529999999999999,
+      "pivot": [
+        0.6041666666666666,
+        0.532258064516129
+      ],
+      "meshCols": 10,
+      "meshRows": 16,
+      "src": "./model-gemini-v2/parts/thigh_L.png",
+      "bounds": {
+        "x": 432,
+        "y": 1056,
+        "w": 180,
+        "h": 230
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "calf_L",
+      "name": "Calf L",
+      "nameZh": "Calf L",
+      "group": "body",
+      "zIndex": 5.54,
+      "pivot": [
+        0.6041666666666666,
+        0.6466733870967742
+      ],
+      "meshCols": 10,
+      "meshRows": 16,
+      "src": "./model-gemini-v2/parts/calf_L.png",
+      "bounds": {
+        "x": 432,
+        "y": 1283,
+        "w": 180,
+        "h": 481
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "shoe_L",
+      "name": "Platform L",
+      "nameZh": "Platform L",
+      "group": "body",
+      "zIndex": 5.55,
+      "pivot": [
+        0.6041666666666666,
+        0.8876008064516129
+      ],
+      "meshCols": 10,
+      "meshRows": 16,
+      "src": "./model-gemini-v2/parts/shoe_L.png",
+      "bounds": {
+        "x": 432,
+        "y": 1761,
+        "w": 180,
+        "h": 175
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Inner Halter & Legs",
+      "nameZh": "内搭躯干与腿部",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        0.5,
+        0.23639112903225806
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./model-gemini-v2/parts/body_inner.png",
+      "bounds": {
+        "x": 286,
+        "y": 374,
+        "w": 292,
+        "h": 475
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Dynamic Chin Shadow",
+      "nameZh": "动态下颌颈影",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        0.5,
+        0.21068548387096775
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "clipBy": "body_inner",
+      "src": "./model-gemini-v2/parts/neck_shadow.png",
+      "bounds": {
+        "x": 403,
+        "y": 399,
+        "w": 59,
+        "h": 39
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Starry Ruffled Skirt",
+      "nameZh": "星辰百褶蕾丝裙",
+      "group": "body",
+      "zIndex": 9,
+      "pivot": [
+        0.5,
+        0.3704637096774194
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./model-gemini-v2/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 153,
+        "y": 710,
+        "w": 559,
+        "h": 367
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "cat_ear_R",
+      "name": "Right Fluffy Cat Ear",
+      "nameZh": "右蓬松猫耳",
+      "group": "accessory",
+      "zIndex": 10,
+      "pivot": [
+        0.4166666666666667,
+        0.11693548387096774
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./model-gemini-v2/parts/cat_ear_R.png",
+      "bounds": {
+        "x": 286,
+        "y": 125,
+        "w": 115,
+        "h": 153
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "cat_ear_L",
+      "name": "Left Fluffy Cat Ear",
+      "nameZh": "左蓬松猫耳",
+      "group": "accessory",
+      "zIndex": 11,
+      "pivot": [
+        0.5833333333333334,
+        0.11693548387096774
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./model-gemini-v2/parts/cat_ear_L.png",
+      "bounds": {
+        "x": 462,
+        "y": 126,
+        "w": 116,
+        "h": 152
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Earless Face (4x4 Bezier)",
+      "nameZh": "无耳脸部底模（四阶贝塞尔）",
+      "group": "head",
+      "zIndex": 12,
+      "pivot": [
+        0.5,
+        0.20766129032258066
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./model-gemini-v2/parts/face_base.png",
+      "bounds": {
+        "x": 339,
+        "y": 181,
+        "w": 186,
+        "h": 240
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose (+2.5D Parallax)",
+      "nameZh": "鼻尖（高景深视差）",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        0.5,
+        0.17943548387096775
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./model-gemini-v2/parts/nose.png",
+      "bounds": {
+        "x": 427,
+        "y": 357,
+        "w": 10,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera (Mask)",
+      "nameZh": "右眼眼白（蒙版）",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        0.44688067932568776,
+        0.16787600294743737
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./model-gemini-v2/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 359,
+        "y": 314,
+        "w": 51,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera (Mask)",
+      "nameZh": "左眼眼白（蒙版）",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        0.5503743816018184,
+        0.16741058431349715
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./model-gemini-v2/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 454,
+        "y": 314,
+        "w": 51,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris (Jelly)",
+      "nameZh": "右眼虹膜（果冻物理）",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        0.44688067932568776,
+        0.16787600294743737
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "clipBy": "eye_R_sclera",
+      "src": "./model-gemini-v2/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 368,
+        "y": 315,
+        "w": 36,
+        "h": 36
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris (Jelly)",
+      "nameZh": "左眼虹膜（果冻物理）",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        0.5503743816018184,
+        0.16741058431349715
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "clipBy": "eye_L_sclera",
+      "src": "./model-gemini-v2/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 460,
+        "y": 314,
+        "w": 36,
+        "h": 36
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Gemini Star",
+      "nameZh": "右眼双子星芒（星星眼）",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        0.44688067932568776,
+        0.16787600294743737
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "clipBy": "eye_R_sclera",
+      "src": "./model-gemini-v2/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 362,
+        "y": 306,
+        "w": 51,
+        "h": 55
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Gemini Star",
+      "nameZh": "左眼双子星芒（星星眼）",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        0.5503743816018184,
+        0.16741058431349715
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "clipBy": "eye_L_sclera",
+      "src": "./model-gemini-v2/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 450,
+        "y": 306,
+        "w": 52,
+        "h": 55
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lash",
+      "nameZh": "右眼下睫毛",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        0.44688067932568776,
+        0.16787600294743737
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./model-gemini-v2/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 363,
+        "y": 340,
+        "w": 44,
+        "h": 10
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lash",
+      "nameZh": "左眼下睫毛",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        0.5503743816018184,
+        0.16741058431349715
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./model-gemini-v2/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 457,
+        "y": 340,
+        "w": 44,
+        "h": 10
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lash",
+      "nameZh": "右眼上睫毛（路径变形）",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        0.44688067932568776,
+        0.16787600294743737
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./model-gemini-v2/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 350,
+        "y": 311,
+        "w": 60,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lash",
+      "nameZh": "左眼上睫毛（路径变形）",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        0.5503743816018184,
+        0.16741058431349715
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./model-gemini-v2/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 454,
+        "y": 311,
+        "w": 60,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Double Eyelid",
+      "nameZh": "右眼双眼皮褶皱",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        0.44688067932568776,
+        0.16787600294743737
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./model-gemini-v2/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 362,
+        "y": 305,
+        "w": 45,
+        "h": 10
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Double Eyelid",
+      "nameZh": "左眼双眼皮褶皱",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        0.5503743816018184,
+        0.16741058431349715
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./model-gemini-v2/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 457,
+        "y": 305,
+        "w": 45,
+        "h": 10
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Smile",
+      "nameZh": "右眼微笑闭眼",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        0.44688067932568776,
+        0.16787600294743737
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./model-gemini-v2/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 356,
+        "y": 328,
+        "w": 55,
+        "h": 14
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Smile",
+      "nameZh": "左眼微笑闭眼",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        0.5503743816018184,
+        0.16741058431349715
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./model-gemini-v2/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 453,
+        "y": 328,
+        "w": 55,
+        "h": 14
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity (Mask)",
+      "nameZh": "口腔内壁（蒙版）",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        0.5,
+        0.19455645161290322
+      ],
+      "meshCols": 20,
+      "meshRows": 10,
+      "src": "./model-gemini-v2/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 413,
+        "y": 371,
+        "w": 38,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Mouth Tongue",
+      "nameZh": "舌头（蒙版裁剪）",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        0.5,
+        0.19455645161290322
+      ],
+      "meshCols": 20,
+      "meshRows": 10,
+      "clipBy": "mouth_cavity",
+      "src": "./model-gemini-v2/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 417,
+        "y": 380,
+        "w": 30,
+        "h": 18
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "上排牙齿（蒙版裁剪）",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        0.5,
+        0.19455645161290322
+      ],
+      "meshCols": 20,
+      "meshRows": 10,
+      "clipBy": "mouth_cavity",
+      "src": "./model-gemini-v2/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 416,
+        "y": 371,
+        "w": 32,
+        "h": 7
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lip Outline",
+      "nameZh": "张口唇线（A/I/E）",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        0.5,
+        0.19455645161290322
+      ],
+      "meshCols": 20,
+      "meshRows": 10,
+      "src": "./model-gemini-v2/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 413,
+        "y": 371,
+        "w": 38,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Rounded Pout O/U",
+      "nameZh": "嘟嘴圆唇（O/U 专用）",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        0.5,
+        0.19455645161290322
+      ],
+      "meshCols": 20,
+      "meshRows": 10,
+      "src": "./model-gemini-v2/parts/mouth_pout.png",
+      "bounds": {
+        "x": 422,
+        "y": 375,
+        "w": 20,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Lip Line",
+      "nameZh": "闭口微笑唇线",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        0.5,
+        0.19455645161290322
+      ],
+      "meshCols": 20,
+      "meshRows": 10,
+      "src": "./model-gemini-v2/parts/mouth_closed.png",
+      "bounds": {
+        "x": 414,
+        "y": 381,
+        "w": 36,
+        "h": 8
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Eyebrow (Path)",
+      "nameZh": "右眉毛（三点曲线）",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        0.44675925925925924,
+        0.14818548387096775
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./model-gemini-v2/parts/brow_R.png",
+      "bounds": {
+        "x": 356,
+        "y": 288,
+        "w": 55,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Eyebrow (Path)",
+      "nameZh": "左眉毛（三点曲线）",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        0.5532407407407407,
+        0.14818548387096775
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./model-gemini-v2/parts/brow_L.png",
+      "bounds": {
+        "x": 453,
+        "y": 288,
+        "w": 55,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Hair (3-Step)",
+      "nameZh": "右侧发（独立三段摆）",
+      "group": "hair",
+      "zIndex": 40,
+      "pivot": [
+        0.3888888888888889,
+        0.10080645161290322
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./model-gemini-v2/parts/hair_side_R.png",
+      "bounds": {
+        "x": 145,
+        "y": 173,
+        "w": 249,
+        "h": 543
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Hair (3-Step)",
+      "nameZh": "左侧发（独立三段摆）",
+      "group": "hair",
+      "zIndex": 41,
+      "pivot": [
+        0.6111111111111112,
+        0.10080645161290322
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./model-gemini-v2/parts/hair_side_L.png",
+      "bounds": {
+        "x": 470,
+        "y": 173,
+        "w": 249,
+        "h": 543
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ahoge",
+      "name": "Bouncy Ahoge",
+      "nameZh": "独立呆毛（高弹物理）",
+      "group": "hair",
+      "zIndex": 41.5,
+      "pivot": [
+        0.5,
+        0.08870967741935483
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./model-gemini-v2/parts/ahoge.png",
+      "bounds": {
+        "x": 388,
+        "y": 120,
+        "w": 89,
+        "h": 70
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Center Bangs & Star Clip",
+      "nameZh": "中刘海与四角星发卡",
+      "group": "hair",
+      "zIndex": 42,
+      "pivot": [
+        0.5,
+        0.09576612903225806
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./model-gemini-v2/parts/hair_bangs.png",
+      "bounds": {
+        "x": 285,
+        "y": 156,
+        "w": 318,
+        "h": 230
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

@@ -17,6 +17,15 @@ import { MultiPendulumChain } from './bezierWarp';
  * - Smooth Shoulder/Sleeve Arm follow-through
  */
 export class Live2DPhysicsEngine {
+  private ears = [0, 1].map(() => new MultiPendulumChain([
+    { length: 0.6, reaction: 0.45, damping: 16, stiffness: 123, scale: 1 },
+  ]));
+  private tail = new MultiPendulumChain([190, 148, 116].map(stiffness => ({
+    length: 1, reaction: 0.4, damping: 13, stiffness, scale: 1,
+  })));
+  private wagPhase = 0;
+  private affection = 0;
+
   private hairFrontChain = new MultiPendulumChain([
     { length: 0.8, reaction: 0.95, damping: 6.4, stiffness: 52, scale: 1.0 },
   ]);
@@ -79,6 +88,9 @@ export class Live2DPhysicsEngine {
     this.hairBackChain.reset();
     this.ahogeChain.reset();
     this.catEarChain.reset();
+    this.ears.forEach(chain => chain.reset());
+    this.tail.reset();
+    this.wagPhase = this.affection = 0;
     this.eyeJellyXChain.reset();
     this.eyeJellyYChain.reset();
     this.lashWiggleChain.reset();
@@ -92,7 +104,8 @@ export class Live2DPhysicsEngine {
     dtRaw: number,
     input: ParamValues,
     config: PhysicsConfig,
-    allowAutoBlink: boolean
+    allowAutoBlink: boolean,
+    stroking?: boolean
   ): ParamValues {
     const dt = Math.min(Math.max(dtRaw, 0.001), 0.05);
     this.elapsed += dt;
@@ -137,6 +150,47 @@ export class Live2DPhysicsEngine {
           out.ParamEyeROpen *= mult;
         }
       }
+    }
+
+    // Only rigs with a feline tail supply a stroke signal.
+    if (stroking !== undefined) {
+      const clamp = (x: number) => Math.max(0, Math.min(1, x));
+      const surprise = clamp((input.ParamEyeLOpen + input.ParamEyeROpen - 2.1) * 3);
+      const sad = clamp(-input.ParamMouthForm * 2) * (1 - surprise);
+      const happy = clamp((input.ParamMouthForm - 0.3) * 1.5);
+      this.affection = clamp(this.affection + dt * (stroking ? 1.45 : -0.94));
+      const pat = this.affection ** 2 * (3 - 2 * this.affection);
+      out.ParamEyeLOpen *= 1 - pat;
+      out.ParamEyeROpen *= 1 - pat;
+      out.ParamEyeLSmile += (1 - out.ParamEyeLSmile) * pat;
+      out.ParamEyeRSmile += (1 - out.ParamEyeRSmile) * pat;
+      out.ParamCheek += (1 - out.ParamCheek) * pat;
+      out.ParamMouthForm += (1 - out.ParamMouthForm) * pat;
+      out.ParamMouthOpenY *= 1 - pat;
+
+      const attention = clamp(Math.abs(input.ParamEyeBallX) + Math.abs(input.ParamBrowLY - input.ParamBrowRY));
+      const gaze = input.ParamEyeBallX * attention * 0.5;
+      const perk = happy * 0.52 + surprise * 0.87 - sad * 0.83;
+      const ear = (index: number, side: number) => {
+        const cycle = (this.elapsed + index * 2.7) % (5.4 + index);
+        const flick = config.enabled ? Math.exp(-((cycle - 1) ** 2) * 145) * config.earBounce * 0.46 : 0;
+        const target = (perk + side * gaze + flick) * (1 - pat) - pat;
+        const impulse = config.enabled ? side * (out.ParamAngleZ - this.prevAngleZ) * 0.12 / dt : 0;
+        return this.ears[index].step(dt, target, impulse, 1 + surprise, 1 + surprise * 0.55)[0];
+      };
+      out.ParamEarL = ear(0, 1);
+      out.ParamEarR = ear(1, -1);
+
+      const joy = happy + (1 - happy) * pat;
+      const stiff = surprise * (1 - pat);
+      this.wagPhase += dt * (2.1 + joy * 3 + pat * 5);
+      const wave = Math.sin(this.wagPhase) * ((config.enabled ? 0.16 : 0) + joy * 0.59);
+      const lift = stiff * 0.95 + (wave * (1 - sad * 0.8 * (1 - pat)) + joy * 0.28 - sad * 0.68 * (1 - pat)) * (1 - stiff);
+      const inertia = config.enabled ? (out.ParamBodyAngleZ - this.prevBodyZ) * 0.1 / dt : 0;
+      const [base, mid, tip] = this.tail.step(dt, lift, inertia, 1 + stiff, 1 + stiff * 0.65);
+      out.ParamTailBase = base;
+      out.ParamTailMid = mid;
+      out.ParamTailTip = tip + (config.enabled ? Math.sin(this.elapsed * 1.7) * 0.2 * (1 - stiff) : 0);
     }
 
     // 4. Multi-Stage Coupled Pendulum Physics3 Simulation

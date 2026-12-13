@@ -1,0 +1,6 @@
+﻿Gemini V2 — full-body adaptation
+Original Gemini character design by ZipZipPipe (胖次狐).
+Reference sheets by lmy414, entry 10, https://github.com/lmy414/ai-chan-sheets
+Reference artwork and its adaptations are for noncommercial use under CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Changes include new lower-body artwork made with ChatGPT Image, layer separation and motion rigging. The upper body retains the existing Gemini rig. A separate Nano Banana front view was used for comparison.

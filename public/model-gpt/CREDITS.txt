@@ -1,0 +1,6 @@
+﻿GPT White Dragon — full-body adaptation
+Original GPT character design by ZipZipPipe (胖次狐).
+Reference sheets by lmy414, entry 02, https://github.com/lmy414/ai-chan-sheets
+Reference artwork and its adaptations are for noncommercial use under CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Adapted with ChatGPT Image, custom mesh rigging and shared facial animation layers from Gemini V2.

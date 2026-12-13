@@ -1,3 +1,4 @@
+import { estimateSpeech } from './speechAudio';
 import { FaceLandmarker, FilesetResolver } from '@mediapipe/tasks-vision';
 import type { FaceTrackingConfig, ParamId, ParamValues, TrackingTelemetry } from '../types/live2d';
 import { OneEuroFilter } from './bezierWarp';
@@ -362,6 +363,8 @@ export class AudioLipSyncAnalyzer {
   private stream: MediaStream | null = null;
   private data: Uint8Array<ArrayBuffer> | null = null;
   private smoothVol = 0;
+  private spectrum = new Float32Array(512);
+  private speech = {open:0,form:0,funnel:0,pucker:0,voice:0};
 
   public async start(): Promise<void> {
     this.stop();
@@ -369,7 +372,8 @@ export class AudioLipSyncAnalyzer {
     this.ctx = new AudioContext();
     const src = this.ctx.createMediaStreamSource(this.stream);
     this.analyser = this.ctx.createAnalyser();
-    this.analyser.fftSize = 256;
+    this.analyser.fftSize = 1024;
+    this.analyser.smoothingTimeConstant = 0.25;
     src.connect(this.analyser);
     this.data = new Uint8Array(new ArrayBuffer(this.analyser.frequencyBinCount));
   }
@@ -386,10 +390,11 @@ export class AudioLipSyncAnalyzer {
     this.analyser = null;
     this.data = null;
     this.smoothVol = 0;
+    this.speech = {open:0,form:0,funnel:0,pucker:0,voice:0};
   }
 
-  public getMouthOpen(): number {
-    if (!this.analyser || !this.data) return 0;
+  public getSpeech(dt:number) {
+    if (!this.analyser || !this.data || !this.ctx) return {...this.speech,volume:0};
     this.analyser.getByteTimeDomainData(this.data);
     let sum = 0;
     for (let i = 0; i < this.data.length; i++) {
@@ -399,6 +404,12 @@ export class AudioLipSyncAnalyzer {
     const rms = Math.sqrt(sum / this.data.length);
     const raw = clamp((rms - 0.018) * 6.5, 0, 1);
     this.smoothVol += (raw - this.smoothVol) * 0.38;
-    return this.smoothVol;
+    this.analyser.getFloatFrequencyData(this.spectrum);
+    const target=estimateSpeech(this.spectrum,this.ctx.sampleRate/this.analyser.fftSize,rms);
+    for(const key of ['open','form','funnel','pucker','voice'] as const){
+      const tau=key==='open' ? .032 : .052;
+      this.speech[key]+=(target[key]-this.speech[key])*(1-Math.exp(-dt/tau));
+    }
+    return {...this.speech,volume:this.smoothVol};
   }
 }

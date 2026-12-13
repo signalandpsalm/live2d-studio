@@ -35,7 +35,7 @@ function getIsMobileViewport(): boolean {
 
 export function App() {
   const { t } = useI18n();
-  const [activeCharacterId, setActiveCharacterId] = useState<StudioCharacter['id']>('langcore');
+  const [activeCharacterId, setActiveCharacterId] = useState<StudioCharacter['id']>('geminiV2');
   const [isMobile, setIsMobile] = useState<boolean>(getIsMobileViewport);
   const [mobileSheet, setMobileSheet] = useState<MobileSheetId>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -103,6 +103,9 @@ export function App() {
     eyeBlinkR: 0,
   });
 
+  const stroke = useRef({ id: -1, x: 0, y: 0, until: 0 });
+  const fullBody = useRef(false);
+  const feline = useRef(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const overlayCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -215,6 +218,9 @@ export function App() {
   // Load or hot-swap active Live2D character rig
   useEffect(() => {
     let cancelled = false;
+    stroke.current.id = -1;
+    stroke.current.until = 0;
+    feline.current = false;
     const activeChar = STUDIO_CHARACTERS.find((c) => c.id === activeCharacterId) ?? STUDIO_CHARACTERS[0];
 
     async function loadCharacter() {
@@ -238,6 +244,8 @@ export function App() {
           await rendererRef.current.loadRig(data);
         }
         if (!cancelled) {
+          fullBody.current = activeCharacterId !== 'langcore';
+          feline.current = activeCharacterId !== 'langcore';
           setLoading(false);
         }
       } catch (err) {
@@ -491,9 +499,15 @@ export function App() {
       }
 
       if (audioActiveRef.current) {
-        const lip = audioRef.current.getMouthOpen();
-        if (lip > 0.03) {
-          working.ParamMouthOpenY = Math.max(working.ParamMouthOpenY, lip);
+        const speech = audioRef.current.getSpeech(dt);
+        if (fullBody.current && !latestTelemetry?.faceDetected) {
+          const weight = Math.min(1,speech.voice*1.6);
+          working.ParamMouthOpenY = speech.open;
+          working.ParamMouthForm = lerp(working.ParamMouthForm,speech.form,weight);
+          working.ParamMouthFunnel = lerp(working.ParamMouthFunnel,speech.funnel,weight);
+          working.ParamMouthPucker = lerp(working.ParamMouthPucker,speech.pucker,weight);
+        } else if (!fullBody.current && speech.volume > 0.03) {
+          working.ParamMouthOpenY = Math.max(working.ParamMouthOpenY, speech.volume);
         }
       }
 
@@ -501,27 +515,31 @@ export function App() {
         dt,
         working,
         physicsConfigRef.current,
-        allowAutoBlink
+        allowAutoBlink,
+        feline.current ? now < stroke.current.until : undefined
       );
       liveParamsRef.current = finalParams;
 
       // Smart mobile auto-framing: gently lifts character above open bottom sheet while keeping cat ears clear of top bar
       const sheetOpen = isMobileRef.current && mobileSheetRef.current !== null;
-      const targetPanYOffset = sheetOpen
+      const targetPanYOffset = sheetOpen && fullBody.current
+        ? -0.08
+        : sheetOpen
         ? mobileSheetRef.current === 'expr' || mobileSheetRef.current === 'params'
           ? 0.1
           : 0.08
         : 0;
-      const targetZoomAdd = 0;
+      const targetZoomAdd = sheetOpen && fullBody.current ? -0.05 : 0;
       const camAlpha = 1 - Math.exp(-9 * dt);
       sheetAutoOffsetRef.current.panY = lerp(sheetAutoOffsetRef.current.panY, targetPanYOffset, camAlpha);
       sheetAutoOffsetRef.current.zoomAdd = lerp(sheetAutoOffsetRef.current.zoomAdd, targetZoomAdd, camAlpha);
 
       const baseOpts = renderOptionsRef.current;
-      const effectiveOpts: RenderOptions = sheetOpen || Math.abs(sheetAutoOffsetRef.current.panY) > 0.002
+      const fitFullBody = fullBody.current && isMobileRef.current;
+      const effectiveOpts: RenderOptions = fitFullBody || sheetOpen || Math.abs(sheetAutoOffsetRef.current.panY) > 0.002
         ? {
             ...baseOpts,
-            zoom: baseOpts.zoom + sheetAutoOffsetRef.current.zoomAdd,
+            zoom: (fitFullBody ? baseOpts.zoom * 0.75 : baseOpts.zoom) + sheetAutoOffsetRef.current.zoomAdd,
             panY: baseOpts.panY + sheetAutoOffsetRef.current.panY,
           }
         : baseOpts;
@@ -612,7 +630,7 @@ export function App() {
 
   const handleSelectVowel = useCallback((vowel: VowelPreset) => {
     setActiveVowelId(vowel.id);
-    targetExprRef.current = { ...vowel.params };
+    targetExprRef.current = { ...targetExprRef.current, ...vowel.params };
   }, []);
 
   const handleChangeParam = useCallback((id: ParamId, value: number) => {
@@ -635,11 +653,25 @@ export function App() {
     manualParamsRef.current = def;
     targetExprRef.current = null;
     physicsRef.current.reset();
+    stroke.current.until = 0;
     setActiveExpressionId('default');
     setActiveVowelId('REST');
     setUiParams(def);
     showToast(t.toastParamsReset);
   }, [showToast, t.toastParamsReset]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!feline.current || e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.metaKey ||
+          e.defaultPrevented || !/^[0-8]$/.test(e.key)) return;
+      const el = e.target;
+      if (el instanceof HTMLElement && (el.isContentEditable || el.closest('input, textarea, select'))) return;
+      if (e.key === '0') handleResetParams();
+      else handleSelectExpression(EXPRESSION_PRESETS[Number(e.key) - 1].id);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [handleResetParams, handleSelectExpression]);
 
   const handleResetView = useCallback(() => {
     setRenderOptions((p) => ({
@@ -703,8 +735,30 @@ export function App() {
     }));
   };
 
+  const startStroke = (e: React.PointerEvent) => {
+    if (!feline.current || !e.isPrimary || e.button !== 0 ||
+        !rendererRef.current?.hitsHead(e.clientX, e.clientY)) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    stroke.current = { id: e.pointerId, x: e.clientX, y: e.clientY, until: 0 };
+  };
+
+  const moveStroke = (e: React.PointerEvent) => {
+    const s = stroke.current;
+    if (s.id !== e.pointerId || Math.hypot(e.clientX - s.x, e.clientY - s.y) < 3) return;
+    s.x = e.clientX;
+    s.y = e.clientY;
+    s.until = rendererRef.current?.hitsHead(s.x, s.y) ? performance.now() + 130 : 0;
+  };
+
+  const endStroke = (e: React.PointerEvent) => {
+    if (stroke.current.id === e.pointerId) {
+      stroke.current.id = -1;
+      stroke.current.until = 0;
+    }
+  };
+
   const handleStageMouseDown = (e: React.MouseEvent) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || stroke.current.id !== -1) return;
     isDraggingRef.current = true;
     dragStartRef.current = {
       x: e.clientX,
@@ -732,6 +786,10 @@ export function App() {
   // Mobile native multi-touch gestures: 1-finger follow/pan, 2-finger pinch-zoom & pan, double-tap reset
   const handleStageTouchStart = (e: React.TouchEvent) => {
     const g = touchGestureRef.current;
+    if (e.touches.length > 1) {
+      stroke.current.id = -1;
+      stroke.current.until = 0;
+    }
     if (e.touches.length === 1) {
       const t = e.touches[0];
       const now = Date.now();
@@ -771,6 +829,7 @@ export function App() {
 
   const handleStageTouchMove = (e: React.TouchEvent) => {
     const g = touchGestureRef.current;
+    if (stroke.current.id !== -1) return;
     if (g.mode === 'single' && e.touches.length === 1) {
       const t = e.touches[0];
       if (trackingModeRef.current === 'cursor') {
@@ -938,6 +997,11 @@ export function App() {
         className={`relative w-full h-full flex items-center justify-center touch-none cursor-grab active:cursor-grabbing ${stageBgClass}`}
         style={stageBgStyle}
         onWheel={handleStageWheel}
+        onPointerDown={startStroke}
+        onPointerMove={moveStroke}
+        onPointerUp={endStroke}
+        onPointerCancel={endStroke}
+        onLostPointerCapture={endStroke}
         onMouseDown={handleStageMouseDown}
         onMouseMove={handleStageMouseMove}
         onMouseUp={handleStageMouseUp}

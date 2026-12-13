@@ -224,6 +224,23 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
       >
         <div className="flex items-center gap-1.5 min-w-0">
           <BrandLinkWithGuide />
+          {STUDIO_CHARACTERS.length > 1 && (
+            <button
+              type="button"
+              onClick={() => {
+                const idx = STUDIO_CHARACTERS.findIndex((c) => c.id === activeCharacterId);
+                const next = STUDIO_CHARACTERS[(idx + 1) % STUDIO_CHARACTERS.length];
+                onSelectCharacter(next.id);
+              }}
+              className="md3-interactive px-2 py-0.5 rounded-full text-[10px] font-medium cursor-pointer whitespace-nowrap shrink-0"
+              style={{
+                background: 'var(--md-sys-color-secondary-container)',
+                color: 'var(--md-sys-color-on-secondary-container)',
+              }}
+            >
+              {t.charNames[activeCharacterId].name}
+            </button>
+          )}
           <span
             className="hidden sm:flex font-mono-num text-[10px] font-medium px-1.5 py-0.5 rounded-full items-center gap-1 shrink-0"
             style={{

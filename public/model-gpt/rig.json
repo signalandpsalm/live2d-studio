@@ -1,0 +1,1068 @@
+{
+  "modelName": "GPT · White Dragon",
+  "version": "4.0.0-gpt-dragon",
+  "canvasWidth": 864,
+  "canvasHeight": 1984,
+  "headPivot": [
+    0.5,
+    0.20766129032258066
+  ],
+  "neckPivot": [
+    0.5,
+    0.23639112903225806
+  ],
+  "eyeLCenter": [
+    0.5503743816018184,
+    0.16741058431349715
+  ],
+  "eyeRCenter": [
+    0.44688067932568776,
+    0.16787600294743737
+  ],
+  "mouthCenter": [
+    0.5,
+    0.19455645161290322
+  ],
+  "parts": [
+    {
+      "id": "dragon_tail",
+      "name": "dragon tail",
+      "nameZh": "dragon_tail",
+      "group": "accessory",
+      "zIndex": 0,
+      "pivot": [
+        0.5164814814814815,
+        0.5278931451612903
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./model-gpt/parts/dragon_tail.png",
+      "bounds": {
+        "x": 430,
+        "y": 954,
+        "w": 406,
+        "h": 718
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "wing_R",
+      "name": "wing R",
+      "nameZh": "wing_R",
+      "group": "hair",
+      "zIndex": 0.5,
+      "pivot": [
+        0.4318518518518519,
+        0.26741935483870966
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./model-gpt/parts/wing_R.png",
+      "bounds": {
+        "x": 16,
+        "y": 355,
+        "w": 372,
+        "h": 418
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "wing_L",
+      "name": "wing L",
+      "nameZh": "wing_L",
+      "group": "hair",
+      "zIndex": 0.5,
+      "pivot": [
+        0.5681481481481482,
+        0.26741935483870966
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./model-gpt/parts/wing_L.png",
+      "bounds": {
+        "x": 476,
+        "y": 355,
+        "w": 372,
+        "h": 418
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "back_hair",
+      "name": "back hair",
+      "nameZh": "back_hair",
+      "group": "hair",
+      "zIndex": 1,
+      "pivot": [
+        0.5,
+        0.13004032258064516
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./model-gpt/parts/back_hair.png",
+      "bounds": {
+        "x": 187,
+        "y": 165,
+        "w": 490,
+        "h": 930
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "arm R",
+      "nameZh": "arm_R",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        0.4031712962962963,
+        0.2569153225806452
+      ],
+      "meshCols": 24,
+      "meshRows": 112,
+      "src": "./model-gpt/parts/arm_R.png",
+      "bounds": {
+        "x": 113,
+        "y": 452,
+        "w": 287,
+        "h": 1110
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "arm L",
+      "nameZh": "arm_L",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        0.5968287037037037,
+        0.2569153225806452
+      ],
+      "meshCols": 24,
+      "meshRows": 112,
+      "src": "./model-gpt/parts/arm_L.png",
+      "bounds": {
+        "x": 464,
+        "y": 452,
+        "w": 287,
+        "h": 1110
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "body inner",
+      "nameZh": "body_inner",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        0.5,
+        0.2691532258064516
+      ],
+      "meshCols": 32,
+      "meshRows": 96,
+      "src": "./model-gpt/parts/body_inner.png",
+      "bounds": {
+        "x": 32,
+        "y": 378,
+        "w": 800,
+        "h": 1560
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_chain",
+      "name": "waist chain",
+      "nameZh": "waist_chain",
+      "group": "accessory",
+      "zIndex": 7,
+      "pivot": [
+        0.5,
+        0.4131552419354839
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./model-gpt/parts/waist_chain.png",
+      "bounds": {
+        "x": 318,
+        "y": 811,
+        "w": 228,
+        "h": 87
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_drop_0",
+      "name": "waist drop 0",
+      "nameZh": "waist_drop_0",
+      "group": "accessory",
+      "zIndex": 8,
+      "pivot": [
+        0.34953703703703703,
+        0.42086693548387094
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./model-gpt/parts/waist_drop_0.png",
+      "bounds": {
+        "x": 293.5,
+        "y": 826.52,
+        "w": 17,
+        "h": 106
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_drop_1",
+      "name": "waist drop 1",
+      "nameZh": "waist_drop_1",
+      "group": "accessory",
+      "zIndex": 8,
+      "pivot": [
+        0.375,
+        0.42439516129032256
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./model-gpt/parts/waist_drop_1.png",
+      "bounds": {
+        "x": 315.5,
+        "y": 836.72,
+        "w": 17,
+        "h": 66
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_drop_2",
+      "name": "waist drop 2",
+      "nameZh": "waist_drop_2",
+      "group": "accessory",
+      "zIndex": 8,
+      "pivot": [
+        0.6400462962962963,
+        0.4213709677419355
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./model-gpt/parts/waist_drop_2.png",
+      "bounds": {
+        "x": 544.5,
+        "y": 827.76,
+        "w": 17,
+        "h": 103
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_drop_3",
+      "name": "waist drop 3",
+      "nameZh": "waist_drop_3",
+      "group": "accessory",
+      "zIndex": 8,
+      "pivot": [
+        0.5532407407407407,
+        0.44280673963133643
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./model-gpt/parts/waist_drop_3.png",
+      "bounds": {
+        "x": 468.5,
+        "y": 872.6085714285715,
+        "w": 19,
+        "h": 74
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_drop_4",
+      "name": "waist drop 4",
+      "nameZh": "waist_drop_4",
+      "group": "accessory",
+      "zIndex": 8,
+      "pivot": [
+        0.5891203703703703,
+        0.43194844470046084
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./model-gpt/parts/waist_drop_4.png",
+      "bounds": {
+        "x": 500,
+        "y": 851.3057142857143,
+        "w": 18,
+        "h": 71
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_drop_5",
+      "name": "waist drop 5",
+      "nameZh": "waist_drop_5",
+      "group": "accessory",
+      "zIndex": 8,
+      "pivot": [
+        0.6134259259259259,
+        0.4206725230414747
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./model-gpt/parts/waist_drop_5.png",
+      "bounds": {
+        "x": 516.5,
+        "y": 829.0702857142858,
+        "w": 27,
+        "h": 168
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_knot_R",
+      "name": "waist knot R",
+      "nameZh": "waist_knot_R",
+      "group": "accessory",
+      "zIndex": 9,
+      "pivot": [
+        0.3773148148148148,
+        0.3994959677419355
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./model-gpt/parts/waist_knot_R.png",
+      "bounds": {
+        "x": 294,
+        "y": 786,
+        "w": 64,
+        "h": 66
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_knot_L",
+      "name": "waist knot L",
+      "nameZh": "waist_knot_L",
+      "group": "accessory",
+      "zIndex": 9,
+      "pivot": [
+        0.6226851851851852,
+        0.3994959677419355
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./model-gpt/parts/waist_knot_L.png",
+      "bounds": {
+        "x": 506,
+        "y": 786,
+        "w": 64,
+        "h": 66
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "horn_R",
+      "name": "horn R",
+      "nameZh": "horn_R",
+      "group": "accessory",
+      "zIndex": 10,
+      "pivot": [
+        0.38425925925925924,
+        0.04309475806451613
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./model-gpt/parts/horn_R.png",
+      "bounds": {
+        "x": 286,
+        "y": 68,
+        "w": 92,
+        "h": 175
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "horn_L",
+      "name": "horn L",
+      "nameZh": "horn_L",
+      "group": "accessory",
+      "zIndex": 10,
+      "pivot": [
+        0.6157407407407407,
+        0.04309475806451613
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./model-gpt/parts/horn_L.png",
+      "bounds": {
+        "x": 486,
+        "y": 68,
+        "w": 92,
+        "h": 175
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "face base",
+      "nameZh": "face_base",
+      "group": "head",
+      "zIndex": 12,
+      "pivot": [
+        0.5,
+        0.10317540322580644
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./model-gpt/parts/face_base.png",
+      "bounds": {
+        "x": 333,
+        "y": 181,
+        "w": 198,
+        "h": 237
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose (+2.5D Parallax)",
+      "nameZh": "鼻尖（高景深视差）",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        0.5,
+        0.17943548387096775
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./model-gpt/parts/nose.png",
+      "bounds": {
+        "x": 427,
+        "y": 357,
+        "w": 10,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera (Mask)",
+      "nameZh": "右眼眼白（蒙版）",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        0.44688067932568776,
+        0.16787600294743737
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./model-gpt/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 359,
+        "y": 314,
+        "w": 51,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera (Mask)",
+      "nameZh": "左眼眼白（蒙版）",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        0.5503743816018184,
+        0.16741058431349715
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./model-gpt/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 454,
+        "y": 314,
+        "w": 51,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "eye R iris",
+      "nameZh": "eye_R_iris",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        0.44675925925925924,
+        0.16058467741935484
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "clipBy": "eye_R_sclera",
+      "src": "./model-gpt/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 368,
+        "y": 315,
+        "w": 36,
+        "h": 36
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "eye L iris",
+      "nameZh": "eye_L_iris",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        0.5532407407407407,
+        0.16058467741935484
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "clipBy": "eye_L_sclera",
+      "src": "./model-gpt/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 460,
+        "y": 315,
+        "w": 36,
+        "h": 36
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Gemini Star",
+      "nameZh": "右眼双子星芒（星星眼）",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        0.44688067932568776,
+        0.16787600294743737
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "clipBy": "eye_R_sclera",
+      "src": "./model-gpt/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 362,
+        "y": 306,
+        "w": 51,
+        "h": 55
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Gemini Star",
+      "nameZh": "左眼双子星芒（星星眼）",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        0.5503743816018184,
+        0.16741058431349715
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "clipBy": "eye_L_sclera",
+      "src": "./model-gpt/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 450,
+        "y": 306,
+        "w": 52,
+        "h": 55
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lash",
+      "nameZh": "右眼下睫毛",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        0.44688067932568776,
+        0.16787600294743737
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./model-gpt/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 363,
+        "y": 340,
+        "w": 44,
+        "h": 10
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lash",
+      "nameZh": "左眼下睫毛",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        0.5503743816018184,
+        0.16741058431349715
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./model-gpt/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 457,
+        "y": 340,
+        "w": 44,
+        "h": 10
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "eye R lashes upper",
+      "nameZh": "eye_R_lashes_upper",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        0.4380787037037037,
+        0.15871975806451613
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./model-gpt/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 346,
+        "y": 313,
+        "w": 65,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "eye L lashes upper",
+      "nameZh": "eye_L_lashes_upper",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        0.5619212962962963,
+        0.15871975806451613
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./model-gpt/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 453,
+        "y": 313,
+        "w": 65,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Double Eyelid",
+      "nameZh": "右眼双眼皮褶皱",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        0.44688067932568776,
+        0.16787600294743737
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./model-gpt/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 362,
+        "y": 305,
+        "w": 45,
+        "h": 10
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Double Eyelid",
+      "nameZh": "左眼双眼皮褶皱",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        0.5503743816018184,
+        0.16741058431349715
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./model-gpt/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 457,
+        "y": 305,
+        "w": 45,
+        "h": 10
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "eye R closed",
+      "nameZh": "eye_R_closed",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        0.44155092592592593,
+        0.16507056451612903
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./model-gpt/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 353,
+        "y": 326,
+        "w": 57,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "eye L closed",
+      "nameZh": "eye_L_closed",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        0.5584490740740741,
+        0.16507056451612903
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./model-gpt/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 454,
+        "y": 326,
+        "w": 57,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity (Mask)",
+      "nameZh": "口腔内壁（蒙版）",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        0.5,
+        0.19455645161290322
+      ],
+      "meshCols": 20,
+      "meshRows": 10,
+      "src": "./model-gpt/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 413,
+        "y": 371,
+        "w": 38,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Mouth Tongue",
+      "nameZh": "舌头（蒙版裁剪）",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        0.5,
+        0.19455645161290322
+      ],
+      "meshCols": 20,
+      "meshRows": 10,
+      "clipBy": "mouth_cavity",
+      "src": "./model-gpt/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 417,
+        "y": 380,
+        "w": 30,
+        "h": 18
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "上排牙齿（蒙版裁剪）",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        0.5,
+        0.19455645161290322
+      ],
+      "meshCols": 20,
+      "meshRows": 10,
+      "clipBy": "mouth_cavity",
+      "src": "./model-gpt/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 416,
+        "y": 371,
+        "w": 32,
+        "h": 7
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lip Outline",
+      "nameZh": "张口唇线（A/I/E）",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        0.5,
+        0.19455645161290322
+      ],
+      "meshCols": 20,
+      "meshRows": 10,
+      "src": "./model-gpt/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 413,
+        "y": 371,
+        "w": 38,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Rounded Pout O/U",
+      "nameZh": "嘟嘴圆唇（O/U 专用）",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        0.5,
+        0.19455645161290322
+      ],
+      "meshCols": 20,
+      "meshRows": 10,
+      "src": "./model-gpt/parts/mouth_pout.png",
+      "bounds": {
+        "x": 422,
+        "y": 375,
+        "w": 20,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Lip Line",
+      "nameZh": "闭口微笑唇线",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        0.5,
+        0.19455645161290322
+      ],
+      "meshCols": 20,
+      "meshRows": 10,
+      "src": "./model-gpt/parts/mouth_closed.png",
+      "bounds": {
+        "x": 414,
+        "y": 381,
+        "w": 36,
+        "h": 8
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "brow R",
+      "nameZh": "brow_R",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        0.4444444444444444,
+        0.1472782258064516
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./model-gpt/parts/brow_R.png",
+      "bounds": {
+        "x": 356,
+        "y": 291,
+        "w": 56,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "brow L",
+      "nameZh": "brow_L",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        0.5555555555555556,
+        0.1472782258064516
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./model-gpt/parts/brow_L.png",
+      "bounds": {
+        "x": 452,
+        "y": 291,
+        "w": 56,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "hair side R",
+      "nameZh": "hair_side_R",
+      "group": "hair",
+      "zIndex": 40,
+      "pivot": [
+        0.33912037037037035,
+        0.17570564516129034
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./model-gpt/parts/hair_side_R.png",
+      "bounds": {
+        "x": 230,
+        "y": 306,
+        "w": 126,
+        "h": 426
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "hair side L",
+      "nameZh": "hair_side_L",
+      "group": "hair",
+      "zIndex": 40,
+      "pivot": [
+        0.6608796296296297,
+        0.17570564516129034
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./model-gpt/parts/hair_side_L.png",
+      "bounds": {
+        "x": 508,
+        "y": 306,
+        "w": 126,
+        "h": 426
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "ear R",
+      "nameZh": "ear_R",
+      "group": "accessory",
+      "zIndex": 41,
+      "pivot": [
+        0.35127314814814814,
+        0.15846774193548385
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./model-gpt/parts/ear_R.png",
+      "bounds": {
+        "x": 256,
+        "y": 303,
+        "w": 95,
+        "h": 114
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "ear L",
+      "nameZh": "ear_L",
+      "group": "accessory",
+      "zIndex": 41,
+      "pivot": [
+        0.6487268518518519,
+        0.15846774193548385
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./model-gpt/parts/ear_L.png",
+      "bounds": {
+        "x": 513,
+        "y": 303,
+        "w": 95,
+        "h": 114
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "hair bangs",
+      "nameZh": "hair_bangs",
+      "group": "hair",
+      "zIndex": 42,
+      "pivot": [
+        0.5,
+        0.07530241935483871
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./model-gpt/parts/hair_bangs.png",
+      "bounds": {
+        "x": 255,
+        "y": 108,
+        "w": 354,
+        "h": 414
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}
